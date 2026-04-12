@@ -1,41 +1,50 @@
-# 🧬 Blood Cell Classification Using Deep Learning  
-### *Politecnico di Milano — Artificial Neural Networks and Deep Learning (Course Project)*
+# 🧬 Blood Cell Classification Using Deep Learning
+### *Politecnico di Milano — Artificial Neural Networks and Deep Learning*
 
-This repository contains a deep learning project developed for the course **Artificial Neural Networks and Deep Learning (ANNDL)** at **Politecnico di Milano**.  
-The goal is to classify blood cells into **8 different categories** using a **pretrained convolutional neural network**, optimized for an internal class competition.
+## Overview
+8-class classification of microscopic blood cell images using transfer learning with VGG16. Developed as part of a competitive assignment in the ANNDL course at Politecnico di Milano.
 
-## 📚 Project Description
+## Dataset
+The dataset was provided as part of the ANNDL course at Politecnico di Milano and is not publicly available. It consists of labeled microscopic images of 8 blood cell types.
 
-The task focuses on building and fine-tuning a neural network capable of classifying microscopic images of blood cells.  
-A pretrained CNN is used as the base model (transfer learning), and additional layers are trained to adapt the model to the dataset.
+| Property | Value |
+|----------|-------|
+| Classes | 8 blood cell types |
+| Image size | 48×48 px |
+| Format | .npz |
 
-This project was part of a **competitive assignment**, where students aimed to achieve the highest accuracy on a hidden test set.
+## Model Architecture
+- **Backbone**: VGG16 pretrained on ImageNet (14.7M frozen parameters)
+- **Custom head**: Conv2D + BatchNormalization + Dense layers (279K trainable parameters)
+- **Two-stage training**: frozen backbone for initial convergence, followed by fine-tuning of the top layers
 
-## 🧠 Methods and Technologies
+## Methods
+- Transfer learning with VGG16
+- Data augmentation (horizontal/vertical flip, rotation, zoom, brightness, shifts)
+- Adaptive learning rate scheduling (ReduceLROnPlateau)
+- ModelCheckpoint to save best model
+- Stratified train/validation split
+- Loss: Sparse Categorical Cross-Entropy
+- Optimizer: Adam
 
-- Transfer Learning with a pretrained CNN  
-- Fine-tuning of higher layers  
-- Data augmentation  
-- Loss: Cross-Entropy  
-- Optimizer: Adam / SGD  
-- Early stopping & learning rate scheduling  
-- Metrics: accuracy, confusion matrix, precision/recall  
+## Results
+| Split | Accuracy |
+|-------|----------|
+| Validation | 98.5% |
 
-🏆 Competition Context
+## Requirements
+```bash
+pip install tensorflow numpy scikit-learn matplotlib
+```
 
-This project was part of an internal competition within the ANNDL course at Politecnico di Milano.
-Ranking was based on classification accuracy on a private test set.
+## Repository Structure
+```
+├── blood_cell_classification.ipynb
+├── requirements.txt
+└── README.md
+```
 
-📊 Results (to complete)
-
-Training accuracy:
-
-Validation accuracy:
-
-Competition test accuracy:
-
-👤 Author
-
-Mario Peña Royuela
-MSc Coursework — Politecnico di Milano
+## Author
+**Mario Peña Royuela**
 BSc in Mathematics — Universitat Politècnica de Catalunya (UPC)
+Master's-level coursework (Erasmus) — Politecnico di Milano
